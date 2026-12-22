@@ -3,21 +3,21 @@ providers:
     codeMode: auto
   openaiLiveSteering: true
 modelRoles:
-  default: anthropic/claude-sonnet-5-5
+  default: anthropic/claude-sonnet-5-6
   smol: openai-codex/gpt-6.1-terra
-  slow: anthropic/claude-opus-5-5:auto
-  plan: anthropic/claude-sonnet-5-5
+  slow: anthropic/claude-opus-5-6:auto
+  plan: anthropic/claude-sonnet-5-6
   commit: anthropic/claude-haiku-5-5
-  advisor: anthropic/claude-opus-5-5:auto
-  task: anthropic/claude-sonnet-5-5:auto
-  tiny: odystudio/qwen3.8:27b-1m
-  vision: openai-codex/gpt-6.1-sol
-  highlevel-chatgpt: openai-codex/gpt-6-astra:auto
+  advisor: anthropic/claude-opus-5-6:auto
+  task: anthropic/claude-sonnet-5-6:auto
+  tiny: anthropic/claude-haiku-5-5:auto
+  vision: openai-codex/gpt-6.2-sol
+  highlevel-chatgpt: openai-codex/gpt-6.3-astra:auto
   highlevel: anthropic/claude-fable-5-2:auto
   memory: anthropic/claude-haiku-5-5
   image: openai-codex/gpt-image-2
-  judge: typesafe/jev-1.14.0
-  local: odystudio/qwen3.8:27b-1m
+  judge: typesafe/jev-1.16.0
+  local: odystudio/qwen3.8:27b-mxfp8
 symbolPreset: nerd
 theme:
   dark: titanium
@@ -41,24 +41,25 @@ cycleOrder:
   - highlevel
   - highlevel-chatgpt
   - local
+  - tiny
 retry:
   fallbackChains:
     default:
-      - openai-codex/gpt-6.1-sol
-      - anthropic/claude-opus-5-5
+      - openai-codex/gpt-6.2-sol
+      - anthropic/claude-opus-5-6
     smol:
-      - anthropic/claude-sonnet-5-5
+      - anthropic/claude-sonnet-5-6
     slow:
-      - openai-codex/gpt-6.1-sol
-      - anthropic/claude-sonnet-5-5
+      - openai-codex/gpt-6.2-sol
+      - anthropic/claude-sonnet-5-6
     vision:
-      - anthropic/claude-sonnet-5-5
+      - anthropic/claude-sonnet-5-6
     plan:
-      - openai-codex/gpt-6.1-sol
-      - anthropic/claude-opus-5-5
+      - openai-codex/gpt-6.2-sol
+      - anthropic/claude-opus-5-6
     commit:
       - openai-codex/gpt-6-luna
-      - anthropic/claude-sonnet-5-5
+      - anthropic/claude-sonnet-5-6
     tiny:
       - anthropic/claude-haiku-5-5
       - openai-codex/gpt-6-luna
@@ -66,15 +67,14 @@ retry:
       - openai-codex/gpt-6.1-terra
       - openai-codex/gpt-6-luna
     advisor:
-      - openai-codex/gpt-6.1-sol
-      - anthropic/claude-sonnet-5-5
+      - openai-codex/gpt-6.2-sol
+      - anthropic/claude-sonnet-5-6
     highlevel:
-      - anthropic/claude-mythos-5-1:auto
-      - anthropic/claude-opus-5-5:auto
-      - openai-codex/gpt-6-astra:auto
+      - anthropic/claude-opus-5-6:auto
+      - openai-codex/gpt-6.3-astra:auto
     highlevel-chatgpt:
-      - openai-codex/gpt-6.1-sol:auto
-      - anthropic/claude-fable-5-1:auto
+      - openai-codex/gpt-6.2-sol:auto
+      - anthropic/claude-fable-5-2:auto
     image: []
   rateLimitWalksChain: true
   usageAwareFallback: true
@@ -94,9 +94,18 @@ compaction:
   idleEnabled: true
   thresholdPercent: 75
 display:
-  showTokenUsage: true
-  showTurnTime: false
-  hideToolActivity: false
+  toolActivity: detailed
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
 disabledExtensions:
   - skill:orca-cli
   - skill:orchestration
@@ -169,51 +178,53 @@ modelPresets:
   daily:
     defaultThinkingLevel: auto
     modelRoles:
-      default: anthropic/claude-sonnet-5-5
+      default: anthropic/claude-sonnet-5-6
       smol: openai-codex/gpt-6.1-terra
-      slow: anthropic/claude-opus-5-5:auto
-      plan: anthropic/claude-sonnet-5-5
+      slow: anthropic/claude-opus-5-6:auto
+      plan: anthropic/claude-sonnet-5-6
       commit: anthropic/claude-haiku-5-5
-      advisor: anthropic/claude-opus-5-5:auto
-      task: anthropic/claude-sonnet-5-5:auto
+      advisor: anthropic/claude-opus-5-6:auto
+      task: anthropic/claude-sonnet-5-6:auto
       tiny: odystudio/qwen3.8:27b-1m
-      vision: openai-codex/gpt-6.1-sol:low
-      highlevel-chatgpt: openai-codex/gpt-6-astra:auto
-      highlevel: anthropic/claude-fable-5-1:auto
+      vision: openai-codex/gpt-6.2-sol:low
+      highlevel-chatgpt: openai-codex/gpt-6.3-astra:auto
+      highlevel: anthropic/claude-fable-5-2:auto
       memory: anthropic/claude-haiku-5-5
       image: openai-codex/gpt-image-2
-      judge: typesafe/jev-1.14.0
+      judge: typesafe/jev-1.16.0
   deep:
     defaultThinkingLevel: high
     modelRoles:
-      default: anthropic/claude-opus-5-5:high
-      smol: anthropic/claude-sonnet-5-5:medium
-      slow: anthropic/claude-fable-5-1:high
-      plan: anthropic/claude-opus-5-5:high
+      default: anthropic/claude-opus-5-6:high
+      smol: anthropic/claude-sonnet-5-6:medium
+      slow: anthropic/claude-fable-5-2:high
+      plan: anthropic/claude-opus-5-6:high
       commit: anthropic/claude-haiku-5-5
-      advisor: openai-codex/gpt-6-astra:high
-      task: anthropic/claude-opus-5-5:auto
+      advisor: openai-codex/gpt-6.3-astra:high
+      task: anthropic/claude-opus-5-6:auto
       tiny: odystudio/qwen3.8:27b-1m
-      vision: openai-codex/gpt-6.1-sol:high
-      highlevel-chatgpt: openai-codex/gpt-6-astra:xhigh
-      highlevel: anthropic/claude-fable-5-1:xhigh
+      vision: openai-codex/gpt-6.2-sol:high
+      highlevel-chatgpt: openai-codex/gpt-6.3-astra:xhigh
+      highlevel: anthropic/claude-fable-5-2:xhigh
       memory: anthropic/claude-haiku-5-5
       image: openai-codex/gpt-image-2
-      judge: typesafe/jev-1.14.0
+      judge: typesafe/jev-1.16.0
   fast:
     defaultThinkingLevel: medium
     modelRoles:
       default: openai-codex/gpt-6.1-terra:medium
       smol: openai-codex/gpt-6.1-terra:low
-      slow: openai-codex/gpt-6.1-sol:high
-      plan: openai-codex/gpt-6.1-sol:medium
+      slow: openai-codex/gpt-6.2-sol:high
+      plan: openai-codex/gpt-6.2-sol:medium
       commit: openai-codex/gpt-6-luna
-      advisor: anthropic/claude-sonnet-5-5:medium
+      advisor: anthropic/claude-sonnet-5-6:medium
       task: openai-codex/gpt-6.1-terra:medium
       tiny: odystudio/qwen3.8:27b-1m
-      vision: openai-codex/gpt-6.1-sol:low
-      highlevel-chatgpt: openai-codex/gpt-6.1-sol:high
-      highlevel: anthropic/claude-opus-5-5:high
+      vision: openai-codex/gpt-6.2-sol:low
+      highlevel-chatgpt: openai-codex/gpt-6.2-sol:high
+      highlevel: anthropic/claude-opus-5-6:high
       memory: openai-codex/gpt-6-luna
       image: openai-codex/gpt-image-2
-      judge: typesafe/jev-1.14.0
+      judge: typesafe/jev-1.16.0
+secrets:
+  enabled: on
