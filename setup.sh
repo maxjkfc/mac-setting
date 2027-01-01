@@ -237,7 +237,6 @@ setup_install_depend() {
         "git:版本控制"
         "tmux:終端多工器"
         "curl:HTTP 客戶端"
-        "reattach-to-user-namespace:tmux 剪貼簿支援"
         "macchina:Rust 製作的系統資訊顯示工具"
         "zoxide:智能目錄跳轉工具"
         "arp-scan:Active ARP scanner with OUI vendor lookup"
@@ -280,16 +279,6 @@ setup_backend_tools() {
         fi
     done
     
-    # Java 開發環境
-    print_info "安裝 Java 開發環境..."
-    safe_brew_install "openjdk" "OpenJDK"
-    # openjdk 需要手動 symlink 才能被系統 Java wrappers 找到
-    if [[ -d "$HOMEBREW_PREFIX/opt/openjdk" ]]; then
-        sudo ln -sfn "$HOMEBREW_PREFIX/opt/openjdk/libexec/openjdk.jdk" \
-            /Library/Java/JavaVirtualMachines/openjdk.jdk 2>/dev/null || \
-            print_warning "openjdk symlink 建立失敗，請手動執行"
-    fi
-
     # 雲端平台工具
     print_info "安裝雲端平台工具..."
     safe_brew_cask_install "google-cloud-sdk" "Google Cloud SDK"
@@ -371,17 +360,9 @@ setup_backend_tools() {
         safe_brew_install "$tool" "$desc"
     done
     
-    # 文檔和安全工具
-    print_info "安裝文檔和安全工具..."
-    local doc_tools=(
-        "pandoc:文檔轉換工具"
-        "gpg:加密工具"
-    )
-    
-    for tool_desc in "${doc_tools[@]}"; do
-        IFS=':' read -r tool desc <<< "$tool_desc"
-        safe_brew_install "$tool" "$desc"
-    done
+    # 安全工具
+    print_info "安裝安全工具..."
+    safe_brew_install "gpg" "加密工具"
     
     print_success "後端開發工具安裝完成"
 }
@@ -423,7 +404,6 @@ setup_golang_environment() {
     local go_tools=(
         "golangci-lint:Go 程式碼檢查工具"
         "goreleaser:Go 專案發布工具"
-        "air:Go 熱重載工具"
         "delve:Go 除錯工具"
     )
     
